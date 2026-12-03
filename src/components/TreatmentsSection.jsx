@@ -64,28 +64,38 @@ export default function TreatmentsSection({ onBookTreatment }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="treatment-detail-title"
+          onClick={() => setSelectedTreatment(null)}
           className="fixed inset-0 z-50 flex justify-end bg-[#463529]/55 backdrop-blur-xs"
         >
-          <div className="relative h-full w-full max-w-xl overflow-y-auto border-l border-[#d8c4a8] bg-[#faf6ef] px-8 py-12 text-[#463529] sm:px-14">
-            <button
-              type="button"
-              onClick={() => setSelectedTreatment(null)}
-              aria-label="Close treatment details"
-              className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center text-[#7d6854] transition-colors hover:text-[#463529]"
-            >
-              <X size={20} />
-            </button>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative h-full w-full max-w-xl overflow-y-auto border-l border-[#d8c4a8] bg-[#faf6ef] text-[#463529]"
+          >
+            {/* Sticky Top Bar so Close button is always reachable on mobile */}
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#d8c4a8] bg-[#faf6ef]/95 px-6 py-4 backdrop-blur-sm sm:px-10">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/aesthera-logo.png"
+                  alt="Aesthera Clinic Logo"
+                  className="h-9 w-9 object-contain"
+                />
+                <span className="font-crest text-[11px] tracking-[0.26em] uppercase text-[#9e7b3b]">
+                  {CLINIC_INFO.brandName}
+                </span>
+              </div>
 
-            <div className="flex items-center gap-3">
-              <img
-                src="/images/aesthera-logo.png"
-                alt="Aesthera Clinic Logo"
-                className="h-10 w-10 object-contain"
-              />
-              <span className="font-crest text-[11px] tracking-[0.26em] uppercase text-[#9e7b3b]">
-                {CLINIC_INFO.brandName}
-              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedTreatment(null)}
+                aria-label="Close treatment details"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 border border-[#d8c4a8] bg-[#efe5d8] px-3.5 py-2 font-sans-ui text-[11px] font-bold tracking-[0.16em] uppercase text-[#463529] transition-colors hover:border-[#5c4738]"
+              >
+                <span>Close</span>
+                <X size={16} />
+              </button>
             </div>
+
+            <div className="px-6 pb-12 pt-7 sm:px-12">
 
             <h3
               id="treatment-detail-title"
@@ -158,6 +168,7 @@ export default function TreatmentsSection({ onBookTreatment }) {
               >
                 BOOK TREATMENT
               </button>
+            </div>
             </div>
           </div>
         </div>
