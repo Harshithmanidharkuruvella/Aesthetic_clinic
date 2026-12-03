@@ -1,0 +1,168 @@
+import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
+import { Download, MapPin, Instagram, Star, Clock, ArrowLeft, Sparkles } from 'lucide-react';
+import { CLINIC_INFO, TREATMENTS } from '../data/clinicData';
+import { downloadClinicPoster, getClinicPosterUrl } from '../utils/posterGenerator';
+
+export default function ClinicPosterPage({ onBackToSite }) {
+  const [qrSrc, setQrSrc] = useState('');
+  const [downloading, setDownloading] = useState(false);
+
+  useEffect(() => {
+    QRCode.toDataURL(getClinicPosterUrl(), {
+      width: 220,
+      margin: 2,
+      color: { dark: '#463529', light: '#faf6ef' },
+    }).then(setQrSrc);
+  }, []);
+
+  const handleDownload = async () => {
+    setDownloading(true);
+    try {
+      await downloadClinicPoster();
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#efe5d8] px-4 py-8 text-[#463529] sm:px-8 sm:py-12">
+      {/* Top Action Bar */}
+      <div className="mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={onBackToSite}
+          className="inline-flex cursor-pointer items-center gap-2 font-sans-ui text-xs font-bold tracking-[0.18em] uppercase text-[#5c4738] hover:text-[#9e7b3b]"
+        >
+          <ArrowLeft size={16} />
+          Full Website
+        </button>
+
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={downloading}
+          className="inline-flex cursor-pointer items-center gap-2 border border-[#5c4738] bg-[#5c4738] px-5 py-2.5 font-sans-ui text-[11px] font-bold tracking-[0.2em] uppercase text-[#fffdf9] transition-colors hover:bg-[#463529]"
+        >
+          <Download size={15} />
+          {downloading ? 'Preparing Poster...' : 'Download Poster'}
+        </button>
+      </div>
+
+      {/* Framed Luxury Clinic Poster */}
+      <article className="mx-auto max-w-3xl border-2 border-[#c59b4e] bg-[#faf6ef] p-3 shadow-[0_24px_60px_rgba(70,53,41,0.16)] sm:p-5">
+        <div className="border border-[#c59b4e]/45">
+          {/* Poster Header */}
+          <header className="bg-[#4e3b2e] px-6 py-10 text-center text-[#fffdf9] sm:px-12">
+            <img
+              src="/images/aesthera-logo.png"
+              alt="Aesthera Clinic Logo"
+              className="mx-auto h-24 w-24 object-contain sm:h-28 sm:w-28"
+            />
+            <h1 className="mt-4 font-crest text-2xl tracking-[0.28em] uppercase sm:text-4xl">
+              {CLINIC_INFO.brandName}
+            </h1>
+            <p className="mt-2 font-sans-ui text-[11px] font-semibold tracking-[0.26em] uppercase text-[#edd6a4]">
+              {CLINIC_INFO.tagline} &bull; Khammam
+            </p>
+          </header>
+
+          <div className="px-6 py-10 sm:px-12">
+            {/* Google Profile Rating & Doctor */}
+            <div className="flex flex-col items-center text-center">
+              <div className="inline-flex items-center gap-2 border border-[#c59b4e]/60 bg-[#efe5d8] px-5 py-2 font-sans-ui text-xs font-bold tracking-[0.18em] uppercase text-[#463529]">
+                <Star size={14} className="fill-[#c59b4e] text-[#c59b4e]" />
+                <span>5.0 Google &amp; Clinic Rating</span>
+              </div>
+
+              <p className="mt-7 font-sans-ui text-[10.5px] font-bold tracking-[0.26em] uppercase text-[#9e7b3b]">
+                {CLINIC_INFO.doctorRole}
+              </p>
+              <h2 className="mt-1.5 font-editorial text-3xl font-light text-[#463529] sm:text-4xl">
+                {CLINIC_INFO.doctorName}, {CLINIC_INFO.doctorCredentials}
+              </h2>
+            </div>
+
+            {/* Services Grid */}
+            <div className="mt-9 border-y border-[#d8c4a8] py-8">
+              <p className="flex items-center justify-center gap-2 text-center font-sans-ui text-[10.5px] font-bold tracking-[0.26em] uppercase text-[#9e7b3b]">
+                <Sparkles size={13} />
+                Signature Skin, Laser &amp; Hair Services
+              </p>
+              <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-2.5 text-center font-sans-ui text-sm text-[#463529] sm:grid-cols-2 sm:text-left">
+                {TREATMENTS.slice(0, 10).map((t) => (
+                  <li key={t.id} className="border-b border-[#d8c4a8]/55 pb-2">
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Address, Hours & Socials */}
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="border border-[#d8c4a8] bg-[#efe5d8]/45 p-5">
+                <p className="flex items-center gap-2 font-sans-ui text-[10px] font-bold tracking-[0.24em] uppercase text-[#9e7b3b]">
+                  <MapPin size={13} />
+                  Clinic Address
+                </p>
+                <address className="mt-2.5 not-italic font-sans-ui text-sm leading-relaxed text-[#463529]">
+                  {CLINIC_INFO.addressLine1}
+                  <br />
+                  {CLINIC_INFO.addressLine2}
+                  <br />
+                  {CLINIC_INFO.cityLine}
+                </address>
+                <p className="mt-3 flex items-center gap-2 font-sans-ui text-xs font-semibold text-[#5c4738]">
+                  <Clock size={13} className="text-[#9e7b3b]" />
+                  {CLINIC_INFO.hoursDisplay}
+                </p>
+              </div>
+
+              <div className="flex flex-col justify-between border border-[#d8c4a8] bg-[#efe5d8]/45 p-5">
+                <div>
+                  <p className="font-sans-ui text-[10px] font-bold tracking-[0.24em] uppercase text-[#9e7b3b]">
+                    Social &amp; Directions
+                  </p>
+                  <div className="mt-3 space-y-2.5">
+                    <a
+                      href={CLINIC_INFO.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 font-sans-ui text-sm font-semibold text-[#463529] underline decoration-[#c59b4e] underline-offset-4 hover:text-[#9e7b3b]"
+                    >
+                      <Instagram size={15} />
+                      {CLINIC_INFO.instagramHandle}
+                    </a>
+                    <a
+                      href={CLINIC_INFO.googleMapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 font-sans-ui text-sm font-semibold text-[#463529] underline decoration-[#c59b4e] underline-offset-4 hover:text-[#9e7b3b]"
+                    >
+                      <MapPin size={15} />
+                      Open in Google Maps
+                    </a>
+                  </div>
+                </div>
+
+                {/* Embedded QR Code */}
+                {qrSrc && (
+                  <div className="mt-5 flex items-center gap-4 border-t border-[#d8c4a8] pt-4">
+                    <img
+                      src={qrSrc}
+                      alt="Scan to open Aesthera Clinic Poster"
+                      className="h-20 w-20 border border-[#c59b4e]/60 bg-[#faf6ef] p-1"
+                    />
+                    <p className="font-sans-ui text-[11px] leading-snug text-[#6e5b49]">
+                      Scan QR anytime to open this clinic card or download our poster.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}

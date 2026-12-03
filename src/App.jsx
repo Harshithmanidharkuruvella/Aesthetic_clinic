@@ -9,15 +9,41 @@ import ContactAndFooter from './components/ContactAndFooter';
 import BookingModal from './components/BookingModal';
 import { SeamScrollThread } from './components/SeamScrollThread';
 import StickerSlapFooter from '@/components/ui/sticker-slap-footer';
+import ClinicPosterPage from './components/ClinicPosterPage';
+import FooterQrWidget from './components/FooterQrWidget';
 import { CLINIC_INFO } from './data/clinicData';
 
 const SECTION_IDS = ['home', 'about', 'treatments', 'science', 'offers', 'contact'];
 
 export default function App() {
+  const [isPosterView, setIsPosterView] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('view') === 'poster';
+  });
   const [revealStarted, setRevealStarted] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedBookingTreatment, setSelectedBookingTreatment] = useState('');
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsPosterView(new URLSearchParams(window.location.search).get('view') === 'poster');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigatePosterView = (showPoster) => {
+    const url = new URL(window.location.href);
+    if (showPoster) {
+      url.searchParams.set('view', 'poster');
+    } else {
+      url.searchParams.delete('view');
+    }
+    window.history.pushState({}, '', url.toString());
+    setIsPosterView(showPoster);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   useEffect(() => {
     const observers = [];
@@ -65,6 +91,10 @@ export default function App() {
     setSelectedBookingTreatment(treatmentName);
     setBookingOpen(true);
   };
+
+  if (isPosterView) {
+    return <ClinicPosterPage onBackToSite={() => navigatePosterView(false)} />;
+  }
 
   return (
     <div className="relative min-h-screen bg-[#d7c4b0] text-[#463529]">
@@ -153,6 +183,7 @@ export default function App() {
         accent="#c59b4e"
         height="94svh"
         wordmarkMaxHeight="42svh"
+        qrSlot={<FooterQrWidget onOpenPoster={() => navigatePosterView(true)} />}
       />
 
       {/* Appointment Request Modal */}

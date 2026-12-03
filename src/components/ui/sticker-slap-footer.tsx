@@ -193,6 +193,7 @@ export interface StickerSlapFooterProps {
   accent?: string
   fontSans?: string
   onStickerMove?: (index: number, x: number, y: number) => void
+  qrSlot?: React.ReactNode
   className?: string
 }
 
@@ -568,6 +569,7 @@ export default function StickerSlapFooter({
   accent = "#c59b4e",
   fontSans = "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   onStickerMove,
+  qrSlot,
   className = "",
 }: StickerSlapFooterProps) {
   const rootRef = React.useRef<HTMLElement>(null)
@@ -879,6 +881,7 @@ export default function StickerSlapFooter({
             ))}
           </ul>
         )}
+        {qrSlot}
         <span className="ssf-sr" role="status">
           {copied ? "Email address copied" : ""}
         </span>
