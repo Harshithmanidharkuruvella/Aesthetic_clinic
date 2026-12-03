@@ -107,32 +107,65 @@ export async function downloadClinicPoster() {
     ctx.fillText(line, width / 2, 720 + idx * 46);
   });
 
-  // 6. Address & Hours Box
-  ctx.fillStyle = '#efe5d8';
-  ctx.fillRect(110, 926, width - 220, 178);
-  ctx.strokeStyle = 'rgba(158, 123, 59, 0.45)';
-  ctx.strokeRect(110, 926, width - 220, 178);
+  // 6. Highlighted Social Accounts & Hours Showcase (No Street Address)
+  const boxX = 96;
+  const boxY = 918;
+  const boxW = width - 192;
+  const boxH = 198;
 
-  ctx.fillStyle = '#463529';
-  ctx.font = '700 22px sans-serif';
-  ctx.fillText('VISIT US IN KHAMMAM', width / 2, 968);
+  ctx.fillStyle = '#4e3b2e';
+  ctx.fillRect(boxX, boxY, boxW, boxH);
+  ctx.strokeStyle = '#c59b4e';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(boxX, boxY, boxW, boxH);
 
-  ctx.fillStyle = '#5c4738';
-  ctx.font = '400 21px sans-serif';
-  ctx.fillText(
-    `${CLINIC_INFO.addressLine1}, ${CLINIC_INFO.addressLine2}`,
-    width / 2,
-    1008
-  );
-  ctx.fillText(CLINIC_INFO.cityLine, width / 2, 1040);
+  ctx.fillStyle = '#edd6a4';
+  ctx.font = '700 17px sans-serif';
+  ctx.fillText('FOLLOW & CONNECT WITH US', width / 2, boxY + 38);
 
-  ctx.fillStyle = '#9e7b3b';
-  ctx.font = '700 19px sans-serif';
-  ctx.fillText(
-    `${CLINIC_INFO.hoursDisplay}   •   IG: ${CLINIC_INFO.instagramHandle}`,
-    width / 2,
-    1080
-  );
+  // Two attractive side-by-side gold-bordered social badges (Instagram & Threads)
+  const cardW = 395;
+  const cardH = 74;
+  const gap = 28;
+  const leftX = width / 2 - cardW - gap / 2;
+  const rightX = width / 2 + gap / 2;
+  const cardY = boxY + 58;
+
+  const drawSocialBadge = (x, label, handle) => {
+    ctx.fillStyle = '#faf6ef';
+    ctx.fillRect(x, cardY, cardW, cardH);
+    ctx.strokeStyle = '#d4af6a';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, cardY, cardW, cardH);
+
+    // Gold icon circle
+    ctx.fillStyle = '#c59b4e';
+    ctx.beginPath();
+    ctx.arc(x + 40, cardY + cardH / 2, 19, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fffdf9';
+    ctx.font = '700 18px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label === 'INSTAGRAM' ? 'IG' : '@', x + 40, cardY + cardH / 2 + 6);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9e7b3b';
+    ctx.font = '700 12px sans-serif';
+    ctx.fillText(label, x + 74, cardY + 28);
+
+    ctx.fillStyle = '#463529';
+    ctx.font = '700 19px sans-serif';
+    ctx.fillText(handle, x + 74, cardY + 53);
+  };
+
+  drawSocialBadge(leftX, 'INSTAGRAM', CLINIC_INFO.instagramHandle);
+  drawSocialBadge(rightX, 'THREADS', CLINIC_INFO.instagramHandle);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#f5ede2';
+  ctx.font = '600 17px sans-serif';
+  ctx.fillText(`${CLINIC_INFO.hoursDisplay}   •   KHAMMAM`, width / 2, boxY + 172);
 
   // 7. Scannable QR Code at Bottom
   const posterUrl = getClinicPosterUrl();
