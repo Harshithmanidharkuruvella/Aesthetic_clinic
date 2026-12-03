@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #faf6ef;
+  --color-foreground: #463529;
+  --color-secondary: #e7dac8;
+  --color-muted-foreground: #7e6955;
+  --color-border: rgba(185, 153, 99, 0.34);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #d7c4b0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-crest {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Offset double-line hairline CTA matching ss.art4web.co */
+.btn-double-ivory {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 30px;
+  color: #fffdf9;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-double-ivory::before,
+.btn-double-ivory::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 253, 249, 0.9);
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.btn-double-ivory::after {
+  transform: translate(-5px, 5px);
+  border-color: rgba(237, 214, 164, 0.55);
+}
+
+.btn-double-ivory:hover::before {
+  transform: translate(2px, -2px);
+}
+
+.btn-double-ivory:hover::after {
+  transform: translate(-2px, 2px);
+  border-color: rgba(237, 214, 164, 0.85);
+}
+
+/* Sidebar link dash slide animation — clear, accessible & pure floating text (no background box) */
+.nav-editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 10px 6px 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 249, 0.84);
+  text-shadow: 0 2px 10px rgba(42, 28, 20, 0.72);
+  transform: translateX(-16px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.nav-editorial-link::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  margin-right: 12px;
+  background-color: #edd6a4;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-editorial-link:hover,
+.nav-editorial-link.is-active {
+  color: #fffdf9;
+  transform: translateX(0);
+}
+
+.nav-editorial-link:hover::before,
+.nav-editorial-link.is-active::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Double-ringed circular scroll & back-to-top cue */
+.ring-cue {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 253, 249, 0.85);
+  background: #5c4738;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+
+.ring-cue::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 253, 249, 0.32);
+  transition: transform 0.4s ease;
+}
+
+.ring-cue:hover {
+  transform: translateY(-2px);
+  background: #4e3b2e;
+}
+
+.ring-cue:hover::after {
+  transform: scale(1.06);
+}
+
+@keyframes preloaderLine {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes signatureDraw {
+  from {
+    stroke-dashoffset: 480;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-preloader-line {
+  transform-origin: left center;
+  animation: preloaderLine 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-scroll-dot {
+  animation: gentleFloat 1.8s ease-in-out infinite;
+}
+
+.animate-signature {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: signatureDraw 2s ease-out forwards;
+}
+
+/* Editorial gentle scroll-reveal transition */
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efe5d8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b99963;
+}
