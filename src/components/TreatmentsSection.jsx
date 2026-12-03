@@ -24,7 +24,7 @@ export default function TreatmentsSection({ onBookTreatment }) {
   return (
     <section
       id="treatments"
-      className="relative bg-[#efe5d8] px-8 py-24 text-[#463529] sm:px-14 sm:py-28 xl:px-20"
+      className="relative bg-[#efe5d8] px-5 py-20 text-[#463529] sm:px-14 sm:py-28 xl:px-20"
     >
       <div className="reveal-fade text-center">
         <h2 className="font-editorial text-[50px] font-light leading-[1.1] text-[#5c4738] sm:text-[60px]">

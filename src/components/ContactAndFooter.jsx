@@ -97,7 +97,7 @@ export default function ContactAndFooter({ onOpenBooking }) {
       {/* CONTACT & LOCATION (#contact) — Pure Silk Ivory */}
       <section
         id="contact"
-        className="relative bg-[#faf6ef] px-8 pb-24 pt-24 text-[#463529] sm:px-14 sm:pb-28 xl:px-20"
+        className="relative bg-[#faf6ef] px-5 pb-20 pt-24 text-[#463529] sm:px-14 sm:pb-28 xl:px-20"
       >
         {/* Live Opening Hours Box */}
         <div className="reveal-fade relative border border-[#d8c4a8] px-6 pb-8 pt-14 text-center">

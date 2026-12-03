@@ -9,8 +9,8 @@ export default function HeroAndAbout({ onOpenBooking }) {
   return (
     <>
       {/* HERO SECTION (#home): Exact 50vh bottom-right block matching ss.art4web.co */}
-      <section id="home" className="relative pt-[56vh] lg:pt-[50vh]">
-        <div className="relative flex min-h-[44vh] flex-col items-center justify-center bg-[#5c4738] px-8 py-14 text-center sm:px-14 lg:min-h-[50vh]">
+      <section id="home" className="relative pt-[52svh] lg:pt-[50vh]">
+        <div className="relative flex min-h-[48svh] flex-col items-center justify-center bg-[#5c4738] px-5 py-12 text-center sm:px-14 lg:min-h-[50vh]">
           {/* Circular Double-Ringed Scroll Cue centered on the top edge */}
           <button
             type="button"
@@ -57,7 +57,7 @@ export default function HeroAndAbout({ onOpenBooking }) {
       {/* ABOUT & FOUNDER SECTION (#about) */}
       <section
         id="about"
-        className="relative bg-[#5c4738] px-8 pb-24 pt-10 sm:px-14 sm:pb-28 sm:pt-14 xl:px-20"
+        className="relative bg-[#5c4738] px-5 pb-20 pt-8 sm:px-14 sm:pb-28 sm:pt-14 xl:px-20"
       >
         {/* Editorial Lead-In Paragraph matching Salón Soňa */}
         <p className="reveal-fade max-w-xl font-sans-ui text-[15px] leading-[2] text-[#eadbc7]">
@@ -79,7 +79,7 @@ export default function HeroAndAbout({ onOpenBooking }) {
               className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
             />
           </div>
-          <div className="col-span-5 -mr-4 overflow-hidden bg-[#efe5d8] sm:-mr-10 xl:-mr-16">
+          <div className="col-span-5 overflow-hidden bg-[#efe5d8] lg:-mr-10 xl:-mr-16">
             <img
               src="/images/clinic-ritual.jpg"
               alt="Aesthera Clinic Skincare Ritual"

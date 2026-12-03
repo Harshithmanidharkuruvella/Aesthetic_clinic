@@ -315,7 +315,7 @@ export default function WateryPortraitCanvas({
   }, [src]);
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none bg-[#d4b7a9]">
+    <div className="fixed inset-x-0 top-0 z-0 h-[100dvh] w-full pointer-events-none bg-[#d4b7a9]">
       <img
         src={src}
         alt="Aesthera Clinic Editorial Portrait"

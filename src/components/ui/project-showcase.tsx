@@ -185,7 +185,7 @@ export function ProjectShowcase({
               <div className="relative flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="inline-flex items-center gap-2">
-                    <span className="font-editorial text-[22px] font-normal tracking-tight text-foreground">
+                    <span className="font-editorial text-[19px] font-normal tracking-tight text-foreground sm:text-[22px]">
                       <span className="relative">
                         {item.title}
                         <span

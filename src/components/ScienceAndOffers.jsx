@@ -15,7 +15,7 @@ export default function ScienceAndOffers({ onOpenBooking }) {
       {/* PHILOSOPHY / CLINICAL SCIENCE SECTION (#science) — Deep Botanical Sage-Teal */}
       <section
         id="science"
-        className="relative bg-[#233c38] px-8 py-24 text-[#f6efe4] sm:px-14 sm:py-28 xl:px-20"
+        className="relative bg-[#233c38] px-5 py-20 text-[#f6efe4] sm:px-14 sm:py-28 xl:px-20"
       >
         <div className="reveal-fade text-center">
           <h2 className="font-editorial text-[50px] font-light leading-[1.1] text-[#fffdf9] sm:text-[60px]">
@@ -61,7 +61,7 @@ export default function ScienceAndOffers({ onOpenBooking }) {
         <img
           src="/images/botanical-divider.jpg"
           alt="Aesthera Clinic Gift & Bridal Care"
-          className="h-[440px] w-full object-cover object-left sm:h-[490px]"
+          className="h-[400px] w-full object-cover object-left sm:h-[490px]"
         />
         <div
           className="absolute inset-0"
