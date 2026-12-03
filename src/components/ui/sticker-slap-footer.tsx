@@ -332,7 +332,7 @@ const CSS =
   ".ssf-pop li+li{border-top:1.5px dashed color-mix(in oklab,var(--ssf-ink) 22%,transparent)}" +
   ".ssf-pop b{font-size:11px;font-weight:600;opacity:.6;text-transform:lowercase}" +
   ".ssf-pop strong{font-weight:800;letter-spacing:-.01em}" +
-  "@container (max-width: 760px){.ssf{min-height:auto !important}.ssf-cols{grid-template-columns:minmax(0,1fr);padding-bottom:28px}.ssf-top{padding-bottom:20px}.ssf-stage{width:100%;max-width:none;margin-left:0;margin-top:20px}}" +
+  "@container (max-width: 760px){.ssf{min-height:auto !important}.ssf-cols{grid-template-columns:minmax(0,1fr);padding-bottom:24px}.ssf-top{padding-bottom:20px}.ssf-stage{width:100%;max-width:none;margin-left:0;margin-top:16px;padding-bottom:44px}.ssf-stage-in{margin-bottom:0 !important}}" +
   "@keyframes ssf-rewrite{0%{stroke-dashoffset:var(--l,120px)}100%{stroke-dashoffset:0}}" +
   "@keyframes ssf-popin{from{opacity:0;transform:translateY(10px) scale(.7) rotate(4deg)}}" +
   "@media (prefers-reduced-motion: no-preference){" +

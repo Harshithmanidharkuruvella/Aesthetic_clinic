@@ -9,8 +9,8 @@ export default function HeroAndAbout({ onOpenBooking }) {
   return (
     <>
       {/* HERO SECTION (#home): Exact 50vh bottom-right block matching ss.art4web.co */}
-      <section id="home" className="relative pt-[52svh] lg:pt-[50vh]">
-        <div className="relative flex min-h-[48svh] flex-col items-center justify-center bg-[#5c4738] px-5 py-12 text-center sm:px-14 lg:min-h-[50vh]">
+      <section id="home" className="relative pt-[56svh] lg:pt-[50vh]">
+        <div className="relative flex min-h-[44svh] flex-col items-center justify-center bg-[#5c4738] px-5 py-12 text-center sm:px-14 lg:min-h-[50vh]">
           {/* Circular Double-Ringed Scroll Cue centered on the top edge */}
           <button
             type="button"

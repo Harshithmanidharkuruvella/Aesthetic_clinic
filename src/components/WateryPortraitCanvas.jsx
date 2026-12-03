@@ -73,10 +73,10 @@ const FRAGMENT_SHADER = `
 
     // Anchor nose midline on the 50% vertical center seam (x = 0.50) throughout scroll
     float screenFocusX = 0.50;
-    float screenFocusY = isDesktop > 0.5 ? mix(0.46, 0.50, scrollT) : mix(0.36, 0.48, scrollT);
+    float screenFocusY = isDesktop > 0.5 ? mix(0.46, 0.50, scrollT) : mix(0.30, 0.46, scrollT);
 
     float imgFocusX = 0.50;
-    float imgFocusY = mix(0.42, 0.50, scrollT);
+    float imgFocusY = isDesktop > 0.5 ? mix(0.42, 0.50, scrollT) : mix(0.46, 0.50, scrollT);
 
     vec2 imgOrigin = vec2(imgFocusX, imgFocusY) - vec2(screenFocusX, screenFocusY) * scale;
     imgOrigin = clamp(imgOrigin, vec2(0.002), max(vec2(0.002), vec2(0.998) - scale));
@@ -101,10 +101,11 @@ const FRAGMENT_SHADER = `
     float distCenter = length(v_uv - vec2(0.50, 0.42));
     float wave = sin(distCenter * 15.0 - u_time * 3.6) * exp(-distCenter * 1.4);
 
+    float mobileBoost = u_isDesktop > 0.5 ? 1.0 : 1.65;
     vec2 displacement = vec2(
       (n1 - 0.5) * 1.5 + wave * 0.45,
       (n2 - 0.5) * 1.5 + cos(distCenter * 12.0 - u_time * 3.1) * 0.4 * exp(-distCenter * 1.5)
-    ) * u_amplitude;
+    ) * (u_amplitude * mobileBoost);
 
     vec2 sampleUv = clamp(uv + displacement, 0.001, 0.999);
     gl_FragColor = texture2D(u_texture, sampleUv);
