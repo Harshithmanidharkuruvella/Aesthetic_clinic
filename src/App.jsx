@@ -153,19 +153,6 @@ export default function App() {
         stickers={[
           { kind: 'burst', text: 'glow' },
           'smiley',
-          {
-            label: 'Aesthera Clinic emblem sticker',
-            node: (
-              <div className="flex aspect-square w-full items-center justify-center rounded-full bg-[#faf6ef] p-[10%] shadow-[0_0_0_2px_#faf6ef]">
-                <img
-                  src="/images/aesthera-logo.png"
-                  alt="Aesthera Clinic Sticker"
-                  draggable={false}
-                  className="h-full w-full object-contain pointer-events-none"
-                />
-              </div>
-            ),
-          },
           'heart',
           'daisy',
           { kind: 'bubble', text: 'skin!' },
