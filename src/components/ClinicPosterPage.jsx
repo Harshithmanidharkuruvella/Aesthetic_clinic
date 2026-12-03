@@ -98,68 +98,82 @@ export default function ClinicPosterPage({ onBackToSite }) {
               </ul>
             </div>
 
-            {/* Address, Hours & Socials */}
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div className="border border-[#d8c4a8] bg-[#efe5d8]/45 p-5">
-                <p className="flex items-center gap-2 font-sans-ui text-[10px] font-bold tracking-[0.24em] uppercase text-[#9e7b3b]">
-                  <MapPin size={13} />
-                  Clinic Address
-                </p>
-                <address className="mt-2.5 not-italic font-sans-ui text-sm leading-relaxed text-[#463529]">
-                  {CLINIC_INFO.addressLine1}
-                  <br />
-                  {CLINIC_INFO.addressLine2}
-                  <br />
-                  {CLINIC_INFO.cityLine}
-                </address>
-                <p className="mt-3 flex items-center gap-2 font-sans-ui text-xs font-semibold text-[#5c4738]">
-                  <Clock size={13} className="text-[#9e7b3b]" />
-                  {CLINIC_INFO.hoursDisplay}
-                </p>
+            {/* Highlighted Social Profiles & Quick Connect (No Street Address) */}
+            <div className="mt-8 border-2 border-[#c59b4e] bg-[#4e3b2e] p-6 text-[#fffdf9] sm:p-8">
+              <p className="text-center font-sans-ui text-[10.5px] font-bold tracking-[0.28em] uppercase text-[#edd6a4]">
+                Follow &amp; Connect With Us
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <a
+                  href={CLINIC_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3.5 border border-[#d4af6a] bg-[#faf6ef] p-4 text-[#463529] transition-transform hover:-translate-y-0.5"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#c59b4e] text-[#fffdf9]">
+                    <Instagram size={18} />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-sans-ui text-[10px] font-bold tracking-[0.2em] uppercase text-[#9e7b3b]">
+                      Instagram
+                    </span>
+                    <span className="block truncate font-sans-ui text-sm font-bold text-[#463529]">
+                      {CLINIC_INFO.instagramHandle}
+                    </span>
+                  </div>
+                </a>
+
+                <a
+                  href={CLINIC_INFO.threadsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3.5 border border-[#d4af6a] bg-[#faf6ef] p-4 text-[#463529] transition-transform hover:-translate-y-0.5"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#c59b4e] font-sans-ui text-base font-bold text-[#fffdf9]">
+                    @
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-sans-ui text-[10px] font-bold tracking-[0.2em] uppercase text-[#9e7b3b]">
+                      Threads
+                    </span>
+                    <span className="block truncate font-sans-ui text-sm font-bold text-[#463529]">
+                      {CLINIC_INFO.instagramHandle}
+                    </span>
+                  </div>
+                </a>
               </div>
 
-              <div className="flex flex-col justify-between border border-[#d8c4a8] bg-[#efe5d8]/45 p-5">
-                <div>
-                  <p className="font-sans-ui text-[10px] font-bold tracking-[0.24em] uppercase text-[#9e7b3b]">
-                    Social &amp; Directions
-                  </p>
-                  <div className="mt-3 space-y-2.5">
-                    <a
-                      href={CLINIC_INFO.instagramUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 font-sans-ui text-sm font-semibold text-[#463529] underline decoration-[#c59b4e] underline-offset-4 hover:text-[#9e7b3b]"
-                    >
-                      <Instagram size={15} />
-                      {CLINIC_INFO.instagramHandle}
-                    </a>
-                    <a
-                      href={CLINIC_INFO.googleMapsUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 font-sans-ui text-sm font-semibold text-[#463529] underline decoration-[#c59b4e] underline-offset-4 hover:text-[#9e7b3b]"
-                    >
-                      <MapPin size={15} />
-                      Open in Google Maps
-                    </a>
-                  </div>
-                </div>
-
-                {/* Embedded QR Code */}
-                {qrSrc && (
-                  <div className="mt-5 flex items-center gap-4 border-t border-[#d8c4a8] pt-4">
-                    <img
-                      src={qrSrc}
-                      alt="Scan to open Aesthera Clinic Poster"
-                      className="h-20 w-20 border border-[#c59b4e]/60 bg-[#faf6ef] p-1"
-                    />
-                    <p className="font-sans-ui text-[11px] leading-snug text-[#6e5b49]">
-                      Scan QR anytime to open this clinic card or download our poster.
-                    </p>
-                  </div>
-                )}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#e7d4b5]/25 pt-4 text-xs text-[#f5ede2]">
+                <span className="inline-flex items-center gap-2">
+                  <Clock size={14} className="text-[#edd6a4]" />
+                  {CLINIC_INFO.hoursDisplay} &bull; Khammam
+                </span>
+                <a
+                  href={CLINIC_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#edd6a4] underline decoration-[#edd6a4]/60 underline-offset-4 hover:text-white"
+                >
+                  <MapPin size={14} />
+                  Google Maps Directions
+                </a>
               </div>
             </div>
+
+            {/* Embedded QR Code */}
+            {qrSrc && (
+              <div className="mt-6 flex flex-col items-center gap-3 border border-[#d8c4a8] bg-[#efe5d8]/45 p-5 text-center sm:flex-row sm:justify-center sm:text-left">
+                <img
+                  src={qrSrc}
+                  alt="Scan to open Aesthera Clinic Poster"
+                  className="h-24 w-24 border border-[#c59b4e]/60 bg-[#faf6ef] p-1"
+                />
+                <p className="max-w-xs font-sans-ui text-xs leading-relaxed text-[#5c4738]">
+                  Scan this QR code anytime to open our clinic services, ratings, and social profiles or download the poster.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </article>
