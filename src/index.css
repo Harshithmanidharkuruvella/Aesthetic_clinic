@@ -118,17 +118,19 @@
 }
 
 /* Double-ringed circular scroll & back-to-top cue */
-.ring-cue {
-  position: relative;
-  width: 56px;
-  height: 56px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 253, 249, 0.85);
-  background: #5c4738;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.35s ease, background-color 0.35s ease;
+@layer components {
+  .ring-cue {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 253, 249, 0.85);
+    background: #5c4738;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s ease, background-color 0.35s ease;
+  }
 }
 
 .ring-cue::after {
