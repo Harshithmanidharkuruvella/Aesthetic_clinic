@@ -11,12 +11,12 @@ export default function HeroAndAbout({ onOpenBooking }) {
       {/* HERO SECTION (#home): Exact 50vh bottom-right block matching ss.art4web.co */}
       <section id="home" className="relative pt-[54svh] lg:pt-[50vh]">
         <div className="relative flex min-h-[46svh] flex-col items-center justify-center bg-[#5c4738] px-5 py-12 text-center sm:px-14 lg:min-h-[50vh]">
-          {/* Circular Double-Ringed Scroll Cue centered on the top edge */}
+          {/* Circular Double-Ringed Scroll Cue centered on the top edge (desktop only) */}
           <button
             type="button"
             onClick={scrollToAbout}
             aria-label="Scroll to clinic story"
-            className="ring-cue absolute -top-7 left-1/2 -translate-x-1/2 cursor-pointer"
+            className="ring-cue hidden lg:flex absolute -top-7 left-1/2 -translate-x-1/2 cursor-pointer"
           >
             <svg
               width="16"

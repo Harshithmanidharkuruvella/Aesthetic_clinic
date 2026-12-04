@@ -65,7 +65,7 @@ const FRAGMENT_SHADER = `
     // Matches ss.art4web.co:
     //   scrollT = 0 -> tight macro close-up anchored with nose on 50% vertical seam
     //   scrollT = 1 -> zooms smoothly out across page scroll to 100vh fit at bottom
-    float zoomStart = isDesktop > 0.5 ? 0.68 : 0.90;
+    float zoomStart = isDesktop > 0.5 ? 0.68 : 1.0;
     float zoomEnd = 1.0;
     float zoom = mix(zoomStart, zoomEnd, scrollT);
 
@@ -73,10 +73,10 @@ const FRAGMENT_SHADER = `
 
     // Anchor nose midline on the 50% vertical center seam (x = 0.50) throughout scroll
     float screenFocusX = 0.50;
-    float screenFocusY = isDesktop > 0.5 ? mix(0.46, 0.50, scrollT) : 0.48;
+    float screenFocusY = isDesktop > 0.5 ? mix(0.46, 0.50, scrollT) : 0.50;
 
     float imgFocusX = 0.50;
-    float imgFocusY = isDesktop > 0.5 ? mix(0.42, 0.50, scrollT) : 0.48;
+    float imgFocusY = isDesktop > 0.5 ? mix(0.42, 0.50, scrollT) : 0.50;
 
     vec2 imgOrigin = vec2(imgFocusX, imgFocusY) - vec2(screenFocusX, screenFocusY) * scale;
     imgOrigin = clamp(imgOrigin, vec2(0.002), max(vec2(0.002), vec2(0.998) - scale));
@@ -316,7 +316,7 @@ export default function WateryPortraitCanvas({
   }, [src]);
 
   return (
-    <div className="fixed inset-x-0 top-[64px] z-0 h-[50svh] w-full pointer-events-none bg-[#d4b7a9] lg:top-0 lg:h-[100dvh]">
+    <div className="fixed inset-x-0 top-[64px] z-0 h-[52svh] w-full pointer-events-none bg-[#d4b7a9] lg:top-0 lg:h-[100dvh]">
       <img
         src={src}
         alt="Aesthera Clinic Editorial Portrait"
@@ -333,10 +333,18 @@ export default function WateryPortraitCanvas({
         />
       )}
       <div
-        className="absolute inset-0"
+        className="hidden lg:block absolute inset-0"
         style={{
           background:
             'linear-gradient(90deg, rgba(66,48,37,0.44) 0%, rgba(74,55,43,0.16) 22%, rgba(78,59,46,0.0) 40%)',
+        }}
+      />
+      {/* Smooth bottom fade into satin bronze on mobile so there is no hard cut-off seam */}
+      <div
+        className="lg:hidden absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, transparent 68%, rgba(92,71,56,0.85) 92%, #5c4738 100%)',
         }}
       />
     </div>

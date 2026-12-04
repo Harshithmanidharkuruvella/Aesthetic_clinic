@@ -67,7 +67,7 @@ export default function ScienceAndOffers({ onOpenBooking }) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(250,246,239,0.12) 0%, rgba(250,246,239,0.78) 50%, rgba(250,246,239,0.95) 100%)',
+              'linear-gradient(90deg, rgba(250,246,239,0.52) 0%, rgba(250,246,239,0.88) 42%, rgba(250,246,239,0.96) 100%)',
           }}
         />
 
