@@ -316,7 +316,7 @@ export default function WateryPortraitCanvas({
   }, [src]);
 
   return (
-    <div className="fixed inset-x-0 top-[64px] z-0 h-[52svh] w-full pointer-events-none bg-[#d4b7a9] lg:top-0 lg:h-[100dvh]">
+    <div className="fixed inset-x-0 top-0 z-0 h-[100dvh] w-full pointer-events-none bg-[#d4b7a9]">
       <img
         src={src}
         alt="Aesthera Clinic Editorial Portrait"
@@ -339,12 +339,12 @@ export default function WateryPortraitCanvas({
             'linear-gradient(90deg, rgba(66,48,37,0.44) 0%, rgba(74,55,43,0.16) 22%, rgba(78,59,46,0.0) 40%)',
         }}
       />
-      {/* Smooth bottom fade into satin bronze on mobile so there is no hard cut-off seam */}
+      {/* Full-screen mobile bottom gradient so hero text floats cleanly over the portrait */}
       <div
         className="lg:hidden absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, transparent 68%, rgba(92,71,56,0.85) 92%, #5c4738 100%)',
+            'linear-gradient(180deg, rgba(92,71,56,0.0) 46%, rgba(92,71,56,0.72) 76%, rgba(92,71,56,0.96) 100%)',
         }}
       />
     </div>
